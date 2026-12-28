@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iLevel Store | iPhone en San Luis</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&family=Newsreader:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1014;--bg2:#141920;--ink:#eef4fb;--mute:#8b97a6;--line:#ffffff17;--neon:#bfe0ff;--glow:#7fbfff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden}
+button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+h2{font-size:clamp(36px,6vw,68px);font-weight:700;letter-spacing:-.02em;line-height:1.02}
+h2 em,.title em{font-family:"Newsreader",serif;font-weight:400;font-size:1.12em}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;gap:28px;align-items:center;padding:16px clamp(18px,4.8vw,70px);background:linear-gradient(#0d1014f0,#0d101400)}
+nav .logo{font-weight:600;font-size:21px;margin-right:auto}
+.sw{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--bg2)}
+.sw button{padding:3px 12px;border-radius:99px;font-size:13px;color:var(--mute)}
+.sw button[aria-pressed=true]{background:var(--neon);color:#0b1420;box-shadow:0 0 14px var(--glow)}
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:radial-gradient(90% 70% at 50% 35%,#2a323d,#0d1014 75%);touch-action:pan-y;user-select:none}
+.floor{position:absolute;inset:72% 0 0;background:linear-gradient(#090b0e,#141920);border-top:1px solid #000}
+.sign{position:absolute;top:84px;width:100%;text-align:center}
+.sign h1{font-size:clamp(46px,8.5vw,116px);font-weight:600;letter-spacing:-.02em;line-height:1;color:#fff;text-shadow:0 0 6px #fff9,0 0 18px var(--glow),0 0 48px var(--glow);animation:on 1.4s both}
+.sign p{color:var(--mute);font-size:clamp(12px,1.4vw,16px);margin-top:8px}
+@keyframes on{0%,12%,24%{opacity:.12}8%,18%,36%,100%{opacity:1}30%{opacity:.4}}
+.pill{position:absolute;left:50%;transform:translateX(-50%);border-radius:999px;border:2px solid var(--neon);box-shadow:0 0 12px var(--glow),0 0 44px -6px var(--glow),inset 0 0 40px -12px var(--glow);background:color-mix(in srgb,var(--glow) 14%,#10151c);transition:background .7s,border-color .7s,box-shadow .7s;text-align:center}
+.pill span{position:absolute;bottom:3.5%;left:0;right:0;font-size:17px;font-weight:600}
+.phone{--c:#333;position:relative;aspect-ratio:1/2.05;width:100%;border-radius:17%/8.3%;background:linear-gradient(145deg,color-mix(in srgb,var(--c),#fff 28%),var(--c) 35%,color-mix(in srgb,var(--c),#000 35%));box-shadow:inset 0 0 0 2px #ffffff59,inset 0 0 14px #0006,0 0 22px -8px var(--glow);transition:background .4s}
+.cam{position:absolute;top:4%;left:7%;right:7%;height:21%;border-radius:22%/40%;background:#ffffff14;box-shadow:0 0 0 1px #ffffff30}
+.cam i{position:absolute;width:23%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#31507a 0 14%,#05070a 42%,#20252c 62%,#8a929c 66% 72%,#111 74%)}
+.cam i:nth-child(1){left:6%;top:9%}.cam i:nth-child(2){left:6%;bottom:9%}.cam i:nth-child(3){left:32%;top:35%}
+.air .cam{height:13%;border-radius:99px}.air .cam i{top:14%;width:17%}.air .cam i:nth-child(n+2){display:none}
+.one .cam,.duo .cam{right:auto;width:36%;height:25%;border-radius:99px}
+.one .cam i{width:64%;left:18%}.one .cam i:nth-child(n+2){display:none}
+.duo .cam i{width:64%;left:18%}.duo .cam i:nth-child(3){display:none}
+.slot{position:absolute;left:50%;bottom:28%;transform-origin:50% 100%;transition:transform 1s cubic-bezier(.65,0,.35,1),opacity .5s;z-index:2;pointer-events:none;-webkit-box-reflect:below 3px linear-gradient(transparent 68%,#0004)}
+.slot.jump{transition:none;opacity:0}
+.title{position:absolute;left:clamp(18px,4.8vw,70px);bottom:7%;z-index:3;overflow:hidden;font-size:clamp(38px,6.8vw,100px);font-weight:700;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.title em{display:inline-block;transition:transform .4s,opacity .3s}
+.ctrl{position:absolute;right:clamp(18px,4.8vw,70px);bottom:8%;z-index:3;display:flex;align-items:center;gap:14px}
+.round{width:40px;height:40px;border-radius:50%;border:1px solid #ffffff66}
+.round:hover{background:var(--neon);color:#000}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:99px;font-weight:600;border:1px solid var(--line)}
+.btn.wa{background:var(--neon);color:#09131f;border-color:var(--neon);box-shadow:0 0 18px -2px var(--glow)}
+.cfg{position:fixed;inset:0;z-index:30;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--bg);clip-path:var(--from,inset(30% 40% round 200px));opacity:0;visibility:hidden;transition:clip-path .6s cubic-bezier(.55,0,.2,1),opacity .25s,visibility .6s}
+.cfg.open{clip-path:inset(0 round 0);opacity:1;visibility:visible}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;border-radius:0 80px 80px 0;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--glow) 35%,#141920),#10151c 75%);min-height:0}
+.stage>div{width:min(250px,50%,27svh)}
+.opts{padding:80px clamp(20px,6vw,90px) 30px;overflow:auto}
+.opts h3{margin:24px 0 10px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);display:flex;gap:8px;align-items:center}
+.chip[aria-pressed=true]{border-color:var(--neon);box-shadow:0 0 12px -3px var(--glow)}
+.dot{width:16px;height:16px;border-radius:50%;border:1px solid #fff6}
+.price{font-size:34px;font-weight:600;margin:24px 0 2px;font-variant-numeric:tabular-nums}
+.note{color:var(--mute);font-size:12.5px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+section{padding:110px clamp(18px,4.8vw,70px) 0;max-width:1400px;margin:auto}
+.head{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:20px;display:flex;flex-direction:column;transition:.3s}
+.card:hover{border-color:var(--neon);box-shadow:0 0 30px -10px var(--glow);transform:translateY(-4px)}
+.card .phone{width:105px;margin:10px auto 22px}
+.card b{font-size:21px}.card .price{font-size:24px;margin:12px 0}
+.card .btn{margin-top:auto}
+.canje{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;color:var(--mute);font-size:13px}
+select{color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.info div{background:var(--bg);padding:28px}
+footer{padding:70px 20px 40px;text-align:center;color:var(--mute);font-size:13px}
+dialog{margin:auto;width:min(400px,92vw);background:var(--bg2);color:var(--ink);border:1px solid var(--neon);border-radius:28px;padding:24px;box-shadow:0 0 50px -10px var(--glow)}
+dialog::backdrop{background:#000b}
+.bubble{background:#1f3a31;border-radius:18px 18px 4px 18px;padding:14px;margin:16px 0;white-space:pre-line}
+@media(max-width:780px){
+nav{gap:12px;padding:12px 16px}nav>a:not(.logo){display:none}
+.sign{top:76px}.title{bottom:13%}.ctrl{left:18px;bottom:4%;justify-content:flex-end}.ctrl #count{margin-right:auto}
+.cfg{grid-template-columns:1fr;grid-template-rows:40% 1fr}.stage{border-radius:0 0 40px 40px}.stage>div{width:min(130px,17svh)}
+.opts{padding:14px 20px 30px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#top">iLevel Store</a><a href="#catalogo">Catálogo</a><a href="#canje">Plan canje</a><a href="#local">Local</a>
+<div class="sw" role="group" aria-label="Moneda"><button data-cur="usd" aria-pressed="true">USD</button><button data-cur="ars" aria-pressed="false">ARS</button></div></nav>
+
+<header class="hero" id="top">
+  <div class="floor"></div>
+  <div class="sign"><h1>iLevel Store</h1><p>Importadores directos · Garantía · Plan canje</p></div>
+  <button class="pill" id="pill"><span id="pillName"></span></button>
+  <div id="line"></div>
+  <div class="title" aria-live="polite">iPhone <em id="word"></em></div>
+  <div class="ctrl"><span id="count"></span><button class="round" id="prev" aria-label="Anterior">←</button><button class="round" id="next" aria-label="Siguiente">→</button></div>
+</header>
+
+<div class="cfg" id="cfg" role="dialog" aria-modal="true" aria-labelledby="cName">
+  <div class="stage"><h2 id="cName"></h2><div id="cPhone"></div></div>
+  <div class="opts">
+    <button class="btn" id="back">← Volver</button>
+    <h3>Color</h3><div class="chips" id="colors"></div>
+    <h3>Capacidad</h3><div class="chips" id="caps"></div>
+    <div class="price" id="cPrice"></div><div class="note rate"></div>
+    <div class="row"><button class="btn wa" id="cAsk">Consultar por WhatsApp</button><button class="btn" id="cSwap">Entregar mi usado</button></div>
+  </div>
+</div>
+
+<main>
+<section id="catalogo">
+  <div class="head"><h2>El <em>catálogo</em></h2><div class="chips" id="filters"></div></div>
+  <div class="grid" id="grid"></div>
+  <p class="note" style="margin-top:18px">Precios y stock de ejemplo, a confirmar por la tienda. <span class="rate"></span></p>
+</section>
+<section id="canje" class="canje">
+  <div><h2>Plan <em>canje</em></h2><p style="color:var(--mute);max-width:420px;margin-top:18px">Entregá tu iPhone como parte de pago. Contanos cómo está y lo cotizamos; el valor final se confirma al revisar el equipo en el local.</p></div>
+  <form id="swap">
+    <label>Tu equipo<select id="sOld"></select></label>
+    <label>Condición de batería<select id="sBat"><option>90% o más</option><option>80% a 89%</option><option>Menos de 80%</option><option>No sé</option></select></label>
+    <label>Estado general<select id="sState"><option>Impecable</option><option>Con marcas de uso</option><option>Pantalla o tapa rota</option></select></label>
+    <label>Quiero llevarme<select id="sNew"></select></label>
+    <button class="btn wa">Pedir cotización</button>
+  </form>
+</section>
+<section id="local">
+  <div class="info">
+    <div><h3>Importadores directos 🇺🇸</h3><p class="note">Equipos traídos directo de Estados Unidos.</p></div>
+    <div><h3>Garantía 🛡️</h3><p class="note">En todos nuestros equipos.</p></div>
+    <div><h3>Envíos 🇦🇷</h3><p class="note">A todo el país.</p></div>
+    <div><h3>Local 📍</h3><p class="note">Bolívar 886, San Luis Capital.</p><a class="btn" style="margin-top:12px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bol%C3%ADvar+886%2C+San+Luis%2C+Argentina">Cómo llegar</a></div>
+  </div>
+</section>
+</main>
+<footer>iLevel Store · San Luis, Argentina · iPhone es marca registrada de Apple Inc.</footer>
+
+<dialog id="chat"><b>WhatsApp · iLevel Store</b><div class="bubble" id="msg"></div><p class="note">Simulación: al cargar el número, este botón abre el chat con el mensaje ya escrito.</p><form method="dialog"><button class="btn" style="margin-top:14px">Cerrar</button></form></dialog>
+
+<script>
+/* ===== EDITAR ACÁ ===== */
+const WHATSAPP="";            // ej. "5492664000000"
+let cotizacion=1705, fuente="blue de referencia al 25/12/2026";
+const CAPS_EXTRA={"128":0,"256":0,"512":200,"1 TB":500};
+const C={negro:["Negro","#26292e"],plata:["Plata","#c9ced4"],glaciar:["Glaciar","#a9c4d8"],borgona:["Borgoña","#5c2230"],celeste:["Celeste","#a9c9e0"],dorado:["Dorado","#d8ccae"],blanco:["Blanco","#e6e6e2"],lavanda:["Lavanda","#bfb4d6"],salvia:["Salvia","#a9b89a"],rosa:["Rosa","#e6bfc4"],naranja:["Naranja","#c96a32"],azul:["Azul","#2b3a5c"],ultramar:["Ultramar","#6a7fd0"]};
+/* n: nombre · usd: precio base (EJEMPLO) · foto: ruta a foto propia (png sin fondo), opcional */
+const P=[
+ {n:"Air",k:"air",usd:1150,st:"Nuevo",caps:["256","512","1 TB"],col:["celeste","dorado","blanco","negro"],g:"#7fbfff"},
+ {n:"18 Pro",k:"pro",usd:1350,st:"Nuevo",caps:["256","512","1 TB"],col:["glaciar","borgona","plata","negro"],g:"#8fd6ff"},
+ {n:"18 Pro Max",k:"pro",usd:1500,st:"Nuevo",caps:["256","512","1 TB"],col:["borgona","glaciar","plata","negro"],g:"#ff8fa8"},
+ {n:"17",k:"duo",usd:980,st:"Nuevo",caps:["256","512"],col:["lavanda","salvia","blanco","negro"],g:"#b9a4ff"},
+ {n:"17e",k:"one",usd:720,st:"Nuevo",caps:["256","512"],col:["rosa","blanco","negro"],g:"#ff9fc4"},
+ {n:"17 Pro",k:"pro",usd:980,st:"Seminuevo",bat:"Batería 95%",caps:["256"],col:["naranja","azul","plata"],g:"#ffa260"},
+ {n:"16",k:"duo",usd:620,st:"Seminuevo",bat:"Batería 90%",caps:["128"],col:["ultramar","negro","blanco"],g:"#8c9bff"},
+ {n:"15",k:"duo",usd:480,st:"Seminuevo",bat:"Batería 87%",caps:["128"],col:["negro","celeste","rosa"],g:"#7fe0d0"}];
+/* ======================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let cur="usd", i=0, sel={p:0,c:0,s:0}, filtro="Todos", busy=false, last=Date.now();
+const money=u=>cur==="usd"?"US$ "+u.toLocaleString("es-AR"):"$ "+(Math.round(u*cotizacion/100)*100).toLocaleString("es-AR");
+const base=p=>p.usd;
+const total=(p,s)=>p.usd+Math.max(0,CAPS_EXTRA[p.caps[s]]-CAPS_EXTRA[p.caps[0]]);
+const gb=c=>c.includes("TB")?c:c+" GB";
+const phone=(p,c=0)=>p.foto?`<img src="${p.foto}" alt="iPhone ${p.n}" style="width:100%">`:`<div class="phone ${p.k}" style="--c:${C[p.col[c]][1]};--glow:${p.g}" aria-hidden="true"><div class="cam"><i></i><i></i><i></i></div></div>`;
+function send(text){last=Date.now();if(WHATSAPP)return window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`,"_blank");$("#msg").textContent=text;$("#cfg").classList.contains("open")&&close_();$("#chat").showModal();}
+
+/* Hero: fila de cinco equipos */
+const H=P.slice(0,5), hero=$(".hero");
+$("#line").innerHTML=H.map(p=>`<div class="slot">${phone(p)}</div>`).join("");
+const slots=$$(".slot"), offs=[];
+function layout(){
+  const W=hero.clientWidth,h=hero.clientHeight,m=W<780;
+  const w=Math.min(h*.215,W*.36), side=w*.74, gap=m?14:34, d1=w/2+side/2+gap, step=side+gap;
+  const pill=$("#pill");Object.assign(pill.style,{width:w*1.45+"px",height:h*(m?.51:.56)+"px",top:h*.27+"px"});
+  slots.forEach((el,n)=>{
+    const k=((n-i+7)%5)-2, a=Math.abs(k), x=Math.sign(k)*(a?d1+(a-1)*step:0);
+    const wrap=offs[n]!==undefined&&Math.abs(k-offs[n])>2; offs[n]=k;
+    if(wrap)el.classList.add("jump");
+    el.style.width=w+"px";el.style.marginLeft=-w/2+"px";el.style.zIndex=k?2:3;
+    el.style.transform=`translate(${x}px,${k?-h*.02:0}px) scale(${k?.74:1})`;
+    if(wrap){el.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove("jump")));}
+  });
+}
+function paint(){const p=H[i];hero.style.setProperty("--glow",p.g);$("#word").textContent=p.n;$("#pillName").textContent=money(base(p));$("#pill").setAttribute("aria-label","Ver opciones de iPhone "+p.n);$("#count").textContent=`0${i+1} / 05`;}
+function go(d){if(busy)return;busy=true;last=Date.now();i=(i+d+5)%5;
+  const w=$("#word");w.style.transform="translateY(-105%)";w.style.opacity=0;layout();
+  setTimeout(()=>{paint();w.style.transition="none";w.style.transform="translateY(105%)";w.offsetWidth;w.style.transition="";w.style.transform="";w.style.opacity=1;},300);
+  setTimeout(()=>busy=false,900);}
+$("#next").onclick=()=>go(1);$("#prev").onclick=()=>go(-1);
+let x0=null;hero.onpointerdown=e=>{x0=e.clientX;last=Date.now()};
+hero.onpointerup=e=>{if(x0!==null&&Math.abs(e.clientX-x0)>50)go(e.clientX<x0?1:-1);x0=null};
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+setInterval(()=>{if(!still&&!document.hidden&&Date.now()-last>3200&&scrollY<innerHeight/2&&!$("#cfg").classList.contains("open")&&!$("#chat").open)go(1)},400);
+
+/* Configurador */
+let opener=null;
+function draw(){const p=P[sel.p];
+  $("#cfg").style.setProperty("--glow",p.g);$("#cName").textContent="iPhone "+p.n;$("#cPhone").innerHTML=phone(p,sel.c);
+  $("#colors").innerHTML=p.col.map((c,n)=>`<button class="chip" data-c="${n}" aria-pressed="${n===sel.c}"><span class="dot" style="background:${C[c][1]}"></span>${C[c][0]}</button>`).join("");
+  $("#caps").innerHTML=p.caps.map((c,n)=>`<button class="chip" data-s="${n}" aria-pressed="${n===sel.s}">${gb(c)}</button>`).join("");
+  $("#cPrice").textContent=money(total(p,sel.s));}
+function open_(n,from){sel={p:n,c:0,s:0};opener=from;draw();const r=from.getBoundingClientRect(),el=$("#cfg");
+  el.style.setProperty("--from",`inset(${r.top}px ${innerWidth-r.right}px ${innerHeight-r.bottom}px ${r.left}px round 200px)`);
+  el.offsetWidth;el.classList.add("open");document.body.classList.add("lock");setTimeout(()=>$("#back").focus(),300);}
+function close_(){$("#cfg").classList.remove("open");document.body.classList.remove("lock");opener&&opener.focus({preventScroll:true});last=Date.now();}
+$("#pill").onclick=e=>open_(i,e.currentTarget);$("#back").onclick=close_;
+$("#cfg").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.c!==undefined?"c":"s";sel[k]=+b.dataset[k];draw();$(`#cfg [data-${k}="${sel[k]}"]`).focus();};
+const ask=(p,extra="")=>`¡Hola iLevel Store! Quiero consultar por el iPhone ${p.n}${extra}. ¿Tienen stock?`;
+$("#cAsk").onclick=()=>{const p=P[sel.p];send(ask(p,` ${gb(p.caps[sel.s])} color ${C[p.col[sel.c]][0]} (${p.st.toLowerCase()}), publicado a ${money(total(p,sel.s))}`))};
+$("#cSwap").onclick=()=>{$("#sNew").value=sel.p;close_();$("#canje").scrollIntoView()};
+addEventListener("keydown",e=>{last=Date.now();if($("#cfg").classList.contains("open")){if(e.key==="Escape")close_();return}if(scrollY<innerHeight/2&&!/SELECT/.test(e.target.tagName)){if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)}});
+
+/* Catálogo */
+function catalog(){
+  $("#filters").innerHTML=["Todos","Nuevo","Seminuevo"].map(f=>`<button class="chip" data-f="${f}" aria-pressed="${f===filtro}">${f==="Todos"?f:f+"s"}</button>`).join("");
+  $("#grid").innerHTML=P.map((p,n)=>filtro!=="Todos"&&p.st!==filtro?"":`<article class="card" style="--glow:${p.g}">${phone(p)}<b>iPhone ${p.n}</b><span class="note">${p.st}${p.bat?" · "+p.bat:""} · ${p.caps.map(gb).join(" / ")}</span><div class="price">${money(base(p))}</div><button class="btn" data-n="${n}">Ver opciones</button></article>`).join("");}
+$("#filters").onclick=e=>{const f=e.target.dataset.f;if(f){filtro=f;catalog()}};
+$("#grid").onclick=e=>{const b=e.target.closest("[data-n]");if(b)open_(+b.dataset.n,b)};
+
+/* Canje */
+$("#sOld").innerHTML=["11","12","13","14","15","16","17"].flatMap(n=>[n,n+" Pro / Pro Max"]).map(n=>`<option>iPhone ${n}</option>`).join("")+"<option>Otro modelo</option>";
+$("#sNew").innerHTML=P.map((p,n)=>`<option value="${n}">iPhone ${p.n} (${p.st.toLowerCase()})</option>`).join("");
+$("#swap").onsubmit=e=>{e.preventDefault();send(`¡Hola iLevel Store! Quiero cotizar un plan canje.\nEntrego: ${$("#sOld").value}\nBatería: ${$("#sBat").value}\nEstado: ${$("#sState").value}\nMe interesa: iPhone ${P[$("#sNew").value].n}`)};
+
+/* Moneda */
+function money_all(){$$("[data-cur]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cur===cur));
+  $$(".rate").forEach(el=>el.textContent=cur==="ars"?`Pesos estimados a $${cotizacion.toLocaleString("es-AR")} por dólar (${fuente}).`:"");
+  paint();catalog();if($("#cfg").classList.contains("open"))draw();}
+$$("[data-cur]").forEach(b=>b.onclick=()=>{cur=b.dataset.cur;money_all()});
+fetch("https://dolarapi.com/v1/dolares/blue").then(r=>r.json()).then(d=>{if(d.venta){cotizacion=d.venta;fuente="dólar blue, dolarapi.com, "+new Date(d.fechaActualizacion).toLocaleDateString("es-AR");money_all()}}).catch(()=>{});
+addEventListener("resize",layout);layout();money_all();
+</script>
+</body></html>
